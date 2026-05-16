@@ -1,0 +1,27 @@
+@model SimpleMVCApp.Models.BlogPost
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="myspace-container">
+    <h1 class="rainbow-text">★ @Model.Title ★</h1>
+
+    <div class="box">
+        <small style="color:#888;">Posted on @Model.CreatedAt.ToLocalTime().ToString("MMMM dd, yyyy hh:mm tt")</small>
+        <hr />
+        <p style="white-space: pre-wrap; line-height:1.7;">@Model.Content</p>
+    </div>
+
+    <div style="display:flex; gap:.5rem; margin-top:1rem;">
+        <a href="@Url.Action("Index", "Blog")" class="btn btn-secondary">← Back to Posts</a>
+
+        <form asp-action="Delete" asp-controller="Blog" asp-route-id="@Model.Id" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger"
+                    onclick="return confirm('Delete this post permanently?')">
+                🗑 Delete Post
+            </button>
+        </form>
+    </div>
+</div>

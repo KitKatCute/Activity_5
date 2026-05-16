@@ -1,0 +1,194 @@
+body {
+    background-color: black;
+    font-family: "Comic Sans MS", cursive;
+
+    /* default content text = cool color, no glow */
+    color: #a8d8ff;
+}
+
+/* page container */
+.myspace-container {
+    width: 1100px;
+    margin: auto;
+}
+
+/* MARQUEE = clean, not neon */
+marquee {
+    color: #ffffff;
+    font-size: 18px;
+    text-shadow: none;
+}
+
+/* BIG TITLES ONLY = neon */
+.rainbow-text {
+    display: block;
+    width: 100%;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 6px #00ffff,
+        0 0 12px #ff00ff,
+        0 0 18px #00ffff;
+
+    margin: 10px 0;
+}
+
+/* profile box stays cyan frame */
+.profile-box {
+    display: flex;
+    gap: 15px;
+    background: #050505;
+
+    border: 2px solid #00ffff;
+
+    box-shadow: 0 0 10px #00ffff;
+
+    padding: 15px;
+
+    /* content text inside stays clean */
+    color: #a8d8ff;
+}
+
+/* profile image */
+.profile-pic {
+    width: 120px;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 8px #00ffff;
+}
+
+/* layout */
+.layout {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* COLUMN BOXES = cyan frames only */
+.column-box {
+    flex: 1;
+    background: #050505;
+
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+
+    padding: 10px;
+
+    /* normal readable text inside */
+    color: #e6a8ff;
+}
+
+/* middle column wider */
+.column-box:nth-child(2) {
+    flex: 2;
+}
+
+/* inner boxes */
+.box {
+    background: black;
+
+    border: 1px solid #ff00ff;
+
+    box-shadow:
+        0 0 8px #ff00ff,
+        0 0 15px #ff00ff;
+
+    padding: 10px;
+    margin-bottom: 15px;
+
+    color: #a8d8ff;
+}
+
+/* items (songs, friends rows) */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+
+    color: #a8d8ff;
+}
+
+.item img {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #00ffff;
+    box-shadow: 0 0 6px #00ffff;
+}
+
+/* friends images */
+.friends img {
+    width: 60px;
+    height: 60px;
+
+    border: 1px solid #00ffff;
+    box-shadow: 0 0 8px #00ffff;
+
+    margin: 3px;
+}
+
+/* comments */
+.comment-box {
+    background: black;
+
+    border: 1px dashed #00ffff;
+    box-shadow: 0 0 8px #00ffff;
+
+    padding: 10px;
+
+    color: #a8d8ff;
+}
+
+
+a {
+    color: #00ffff;
+    text-shadow: none;
+}
+
+a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 8px #ff00ff;
+}
+
+.navbar {
+    background: black !important;
+    border-bottom: 2px solid #00ffff;
+}
+
+/* My App title */
+.navbar-brand {
+    color: #00ffff !important;
+    text-shadow: 0 0 6px #00ffff;
+}
+
+/* Home link */
+.nav-link {
+    color: #ffffff !important;
+}
+
+/* Hover effect */
+.nav-link:hover {
+    color: #ff00ff !important;
+    text-shadow: 0 0 8px #ff00ff;
+}
+
+.bottom-marquee {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0;
+    width: 100%;
+
+    background: black;
+    color: white;
+
+    padding: 8px 0;
+
+    border-top: 2px solid #00ffff;
+
+    z-index: 9999;
+
+    text-shadow: none; /* keep it non-neon */
+}

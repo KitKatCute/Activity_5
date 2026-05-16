@@ -1,0 +1,37 @@
+@model SimpleMVCApp.Models.BlogPost
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "New Post";
+}
+
+<div class="myspace-container">
+    <h1 class="rainbow-text">★ New Blog Post ★</h1>
+
+    <div class="box">
+        <form asp-action="Create" asp-controller="Blog" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"><b>Title</b></label>
+                <input asp-for="Title" class="form-control" placeholder="Give your post a title..." />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label"><b>Content</b></label>
+                <textarea asp-for="Content" class="form-control" rows="8"
+                          placeholder="Write your thoughts here..."></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+
+            <div style="display:flex; gap:.5rem;">
+                <button type="submit" class="btn btn-success">💾 Save Post</button>
+                <a href="@Url.Action("Index", "Blog")" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
